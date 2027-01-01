@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>百度搜索页（离线仿真）</title>
+<style>
+  body { margin:0; font-family:Arial,"Microsoft YaHei",sans-serif; background:#fff; color:#333; }
+  .head { display:flex; align-items:center; gap:18px; padding:18px 30px 10px; border-bottom:1px solid #f0f0f0; }
+  .logo { font-size:24px; font-weight:700; letter-spacing:-1px; }
+  .logo .b { color:#e92024; } .logo .rest { color:#2932E1; }
+  .sbox { width:560px; height:40px; border:1px solid #4e6ef2; border-radius:20px;
+          display:flex; align-items:center; padding:0 16px; font-size:14px; }
+  .btn { background:#4e6ef2; color:#fff; padding:10px 24px; border-radius:8px; font-size:14px; }
+  .wrap { max-width:760px; margin:0 0 0 30px; padding-top:16px; }
+  .tip { color:#999; font-size:12px; margin-bottom:18px; }
+  .res { margin-bottom:26px; }
+  .res a { color:#2440b3; font-size:17px; text-decoration:none; }
+  .res a:hover { text-decoration:underline; }
+  .res .url { color:#008000; font-size:12px; margin:4px 0; }
+  .res p { font-size:13px; line-height:1.7; color:#555; margin:4px 0 0; }
+  .notice { position:fixed; right:24px; bottom:20px; background:#fff8e6; border:1px solid #f0d9a0;
+            color:#8a6d1f; padding:8px 14px; border-radius:6px; font-size:12px; }
+</style></head>
+<body>
+<div class="head">
+  <div class="logo"><span class="b">B</span><span class="rest">aidu</span></div>
+  <div class="sbox">Zig 交叉编译 WebView2</div>
+  <div class="btn">百度一下</div>
+</div>
+<div class="wrap">
+  <div class="tip">百度为您找到相关结果约 3 个 · 离线仿真页（沙盒出网策略拦截，真实结果页由用户本机 WebView2 加载）</div>
+  <div class="res"><a>Zig 语言交叉编译 Windows 程序 - 官方指南</a>
+    <div class="url">ziglang.org/learn/overview</div>
+    <p>一条 <code>zig build-exe -target x86_64-windows-gnu</code> 即可产出 PE32+ 可执行文件，无需 CRT、MinGW 或 Visual Studio。</p></div>
+  <div class="res"><a>WebView2 与 Edge 内核：多组件分发说明</a>
+    <div class="url">learn.microsoft.com/microsoft-edge/webview2</div>
+    <p>WebView2 使用与 Edge 相同的 Chromium 内核，以 Evergreen Runtime 方式随系统更新，应用只需附带小型 Loader 组件。</p></div>
+  <div class="res"><a>极简浏览器：用 Zig 写一个自用外壳</a>
+    <div class="url">mfz-iiil.pages.dev</div>
+    <p>网址栏常驻 Win32 EDIT，内容区交给 WebView2；搜索框内嵌百度图标，回车跳转百度搜索页。</p></div>
+</div>
+<div class="notice">离线仿真画面 · 非真实百度响应</div>
+</body></html>

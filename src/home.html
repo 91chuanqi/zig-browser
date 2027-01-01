@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zig Browser</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #202326; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; color: #e8e9eb; }
+  /* 纵向 1:4 分割，搜索框位于上五分之一处且随窗口缩放 */
+  #stage { display: flex; flex-direction: column; height: 100%; }
+  #top { flex: 1; display: flex; align-items: center; justify-content: center; }
+  #bottom { flex: 4; }
+  /* 外壳预览模式：仅在 #shell 时显示，用于界面截图；exe 里这根栏是 Win32 原生 EDIT */
+  #shellbar { height: 50px; border-bottom: 1px solid #3b3e43; display: none; background: #292c30; }
+  body.shell #shellbar { display: block; }
+  #addr { width: 100%; height: 37px; border: 0; outline: 0; padding: 0 14px;
+          font: 13px "Microsoft YaHei", Arial, sans-serif; color: #e8e9eb; background: #292c30; }
+  #addr::placeholder { color: #969ba3; }
+  #search {
+    width: 560px; height: 46px; display: flex; align-items: center;
+    border: 1px solid #454950; border-radius: 23px; background: #2b2f34;
+    padding: 0 18px; transition: border-color .15s, box-shadow .15s;
+  }
+  #search:focus-within { border-color: #8292aa; box-shadow: 0 2px 18px rgba(0,0,0,.22); }
+  #logo { width: 150px; height: 36px; flex: none; margin-right: 12px; }
+  #kw {
+    flex: 1; border: 0; outline: 0; height: 44px; font-size: 15px;
+    color: #f1f2f3; background: transparent;
+  }
+  #kw::placeholder { color: transparent; }
+  #go {
+    flex: none; border: 0; background: transparent; cursor: pointer;
+    width: 30px; height: 30px; padding: 0; display: flex;
+    align-items: center; justify-content: center;
+  }
+  #go svg { width: 18px; height: 18px; }
+</style>
+</head>
+<body>
+<div id="shellbar"><input id="addr" type="text" placeholder="在此输入" autocomplete="off"></div>
+<div id="stage">
+  <div id="top">
+    <div id="search">
+      <!-- 百度图标：内联 SVG，无外部请求 -->
+      <svg id="logo" viewBox="0 0 180 44" xmlns="http://www.w3.org/2000/svg" aria-label="Zig Browser">
+        <path d="M8 8h30L17 36h22" fill="none" stroke="#a7b4c8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="52" y="30" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#e8e9eb">Zig Browser</text>
+      </svg>
+      <input id="kw" type="text" autocomplete="off" spellcheck="false" autofocus>
+      <button id="go" title="搜索" aria-label="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b5c0d0" stroke-width="2.2"
+             stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="bottom"></div>
+</div>
+<script>
+  const BAIDU = "https://www.baidu.com/s?wd=";
+  const kw = document.getElementById("kw");
+  function go() {
+    const q = kw.value.trim();
+    if (q) location.href = BAIDU + encodeURIComponent(q);
+  }
+  kw.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  document.getElementById("go").addEventListener("click", go);
+  // 供自动化/宿主注入导航（CDP 校验与 WebView2 宿主都能用）
+  window.__zbr = {
+    navigate(u) { location.href = u; },
+    type(s) { kw.value = s; },
+    focus() { kw.focus(); },
+    value() { return kw.value; }
+  };
+  // 外壳预览：网址栏「在此输入」点击即消失，失焦且为空则恢复
+  const addr = document.getElementById("addr");
+  if (location.hash.includes("shell")) {
+    document.body.classList.add("shell");
+    addr.addEventListener("focus", () => { addr.placeholder = ""; });
+    addr.addEventListener("blur", () => { if (!addr.value) addr.placeholder = "在此输入"; });
+    addr.addEventListener("keydown", e => {
+      if (e.key === "Enter" && addr.value.trim()) location.href = addr.value.trim();
+    });
+  }
+  // 演示态：#demo=kw 让截图自动化能呈现"输入后"的画面，不改变真实交互
+  const m = location.hash.match(/demo=([^&]*)/);
+  if (m) kw.value = decodeURIComponent(m[1]);
+</script>
+</body>
+</html>

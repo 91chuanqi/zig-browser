@@ -1,0 +1,20 @@
+{
+  "首页_网址栏提示": true,
+  "首页_搜索框靠上": true,
+  "首页_百度图标可见": true,
+  "首页_网址栏在顶": true,
+  "点击后提示消失": true,
+  "网址栏已聚焦": true,
+  "搜索框可输入": true,
+  "回车跳百度搜索页": true,
+  "回车触发外部导航": true,
+  "请求链": [
+    "file:///data/workspace/zig-browser/src/home.html",
+    "https://www.baidu.com/s?wd=Zig%20%E4%BA%A4%E5%8F%89%E7%BC%96%E8%AF%91",
+    "https://bioc-static.cdn.bcebos.com/pages/ds_svcp.html?logid=7111508515993618796&ak=c27bbc89afca04636",
+    "https://bioc-static.cdn.bcebos.com/favicon.ico"
+  ],
+  "最终落点": "https://bioc-static.cdn.bcebos.com/pages/ds_svcp.html?logid=7111508515993618796&ak=c27bbc89afca0463650ac9bde68ebe06&back",
+  "网页DOM已渲染": true,
+  "网页标题": "渲染实证页"
+}
